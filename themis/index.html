@@ -86,15 +86,7 @@ const PARTS=[
 const container=document.getElementById('c');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a0a0a);
 
-const FRUSTUM_H=400; // visible height in world mm (ortho — uniform scale everywhere)
-const camera=new THREE.OrthographicCamera(-1,1,1,-1,1,1,2000);
-// Scale frustum to aspect ratio
-(function fit(){
-    const w=container.clientWidth,h=container.clientHeight,aspect=w/h;
-    camera.left=(-FRUSTUM_H*aspect)/2;camera.right=(FRUSTUM_H*aspect)/2;
-    camera.top=FRUSTUM_H/2;camera.bottom=-FRUSTUM_H/2;
-    camera.updateProjectionMatrix();
-})();
+const camera=new THREE.PerspectiveCamera(30,container.clientWidth/container.clientHeight,1,2000);
 camera.position.set(260,140,260);
 
 const renderer=new THREE.WebGLRenderer({antialias:true});
@@ -106,7 +98,7 @@ container.appendChild(renderer.domElement);
 
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.target.set(0,12,0);controls.enableDamping=true;controls.dampingFactor=0.08;
-controls.minZoom=0.15;controls.maxZoom=4;controls.enablePan=true;controls.update();
+controls.minDistance=80;controls.maxDistance=600;controls.update();
 
 scene.add(new THREE.AmbientLight(0xffffff,1.8));
 const dl=new THREE.DirectionalLight(0xffffff,1.5);dl.position.set(150,200,150);scene.add(dl);
@@ -195,51 +187,28 @@ pl.appendChild(d);
 });
 document.getElementById('tc').textContent=PARTS.length;document.getElementById('vc').textContent=PARTS.length;
 
-// Screen-anchored scale ruler. Ortho camera => uniform mm/px across screen,
-// so the ruler width is exact from every viewing angle.
+// Static CSS scale ruler — reference bar, not dynamically scaled
 const rulerEl=document.getElementById('ruler');
 const rulerBar=document.getElementById('ruler-bar');
-function buildRuler(){
-    rulerBar.innerHTML='';
-    for(let mm=0; mm<=250; mm+=12.5){
-        const t=document.createElement('div');
-        t.className='tick'+(mm%50===0?' m':'');
-        t.style.left=(mm/250*100)+'%';
-        t.style.height=mm%50===0?7:(mm%25===0?5:3)+'px';
-        t.style.width=mm%50===0?2:1;
-        rulerBar.appendChild(t);
-    }
-    for(let mm=0; mm<=250; mm+=50){
-        const l=document.createElement('div');
-        l.className='lbl';
-        l.style.left=(mm/250*100)+'%';
-        l.textContent=mm;
-        rulerBar.appendChild(l);
-    }
+rulerBar.innerHTML='';
+for(let mm=0; mm<=250; mm+=12.5){
+    const t=document.createElement('div');
+    t.className='tick'+(mm%50===0?' m':'');
+    t.style.left=(mm/250*100)+'%';
+    t.style.height=mm%50===0?7:(mm%25===0?5:3)+'px';
+    t.style.width=mm%50===0?2:1;
+    rulerBar.appendChild(t);
 }
-buildRuler();
-
-function updateRuler(){
-    // 250mm in px on screen: px_per_mm = canvasPxY / (frustum height / zoom)
-    const pxPerMm=container.clientHeight/(FRUSTUM_H/controls.zoom);
-    const span=250*pxPerMm;
-    if(span>10&&span<container.clientWidth*2){
-        rulerEl.style.display='block';
-        rulerBar.style.width=span+'px';
-    }else{
-        rulerEl.style.display='none';
-    }
+for(let mm=0; mm<=250; mm+=50){
+    const l=document.createElement('div');
+    l.className='lbl';
+    l.style.left=(mm/250*100)+'%';
+    l.textContent=mm;
+    rulerBar.appendChild(l);
 }
+rulerEl.style.display='block';
 
-// Animate
-window.addEventListener('resize',()=>{
-    const w=container.clientWidth,h=container.clientHeight,aspect=w/h;
-    camera.left=(-FRUSTUM_H*aspect)/2;camera.right=(FRUSTUM_H*aspect)/2;
-    camera.top=FRUSTUM_H/2;camera.bottom=-FRUSTUM_H/2;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w,h);
-});
-function anim(){requestAnimationFrame(anim);controls.update();updateRuler();renderer.render(scene,camera)}
+function anim(){requestAnimationFrame(anim);controls.update();renderer.render(scene,camera)}
 anim();
 </script>
 </body>
