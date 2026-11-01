@@ -1,1 +1,1 @@
-policy: none — classical baseline (residual = 0), packed 2026-10-31T10:04Z
+policy: 0000000131072000.bin (run sw_c5_stab_22, sha256 8bb96dd7fc29,   110368 bytes, packed 2026-11-01T17:39Z UTC)
