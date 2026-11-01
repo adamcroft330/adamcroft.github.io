@@ -451,10 +451,15 @@ yaw_track = 0
 # estimates trimmed by UWB ranges (implies prog_est = 1); a compact box slides through
 # 90-degree turns. 2: the same on true distances.
 local_form = 1
-# local references: slide a compact box through 90-degree turns (0: follow the lanes round)
+# local references: rotate the slots at 90-degree turns (0: keep the labels fixed)
 slide_90 = 0
+# 1: relabel the slots at the corner and follow the lanes; 0: rigid slide
+slide_rot = 0
+slide_square = 0
 # how far either side of the box centre (m) a slide starts and ends
 slide_a = 0.55
+# start yawing to the outgoing heading this far (m) before the corner
+slide_yaw_lead = 0.0
 # local references: 0 the front-right slot holder leads; 1 elect the front-most drone
 leader_mode = 0
 # leader_mode 1: elect only from the front pair (0: any slot)
