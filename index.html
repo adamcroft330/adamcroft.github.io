@@ -1,142 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adam Croft | Project Logbook</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@200;300;400&display=swap" rel="stylesheet">
-    <style>
-        .font-space {
-            font-family: 'Space Grotesk', sans-serif;
-        }
-        .font-mono {
-            font-family: 'JetBrains Mono', monospace;
-        }
-        body {
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 300;
-            background-color: #111111;
-        }
-        .bg-dark {
-            background-color: #111111;
-        }
-        .bg-darker {
-            background-color: #0a0a0a;
-        }
-        .text-soft-white {
-            color: rgba(255, 255, 255, 0.92);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adam Croft | Project Logbook</title>
+<meta name="description" content="Adam Croft's project logbook: racing drones, aircraft, mapping and robotics.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--line:#1f2937;--soft:rgba(255,255,255,.92);--text:#b6bcc6;--hot:#ff9d3c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#111;color:var(--text);font:300 16px/1.6 'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.01em}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.brand{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:300;color:var(--soft);letter-spacing:-.025em;margin:0;line-height:1.12}
+h1{font-size:clamp(38px,7vw,60px)}
+h2{font-size:clamp(26px,3.4vw,32px)}
+h3{font-size:22px}
+p{margin:10px 0 0}
+.w{max-width:1064px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding-top:12px;padding-bottom:12px}
+header a{padding:8px 0}
+.brand{font-size:24px}
+nav{display:flex;gap:22px;color:#d1d5db}
+a:hover{color:#fff}
+a:focus-visible{outline:2px solid var(--hot);outline-offset:4px;border-radius:4px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 56px;padding-top:64px;align-items:end}
+.hero p{font-size:19px}
+.log{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.log a{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
+.log time{color:#8b93a1}
+section{padding-top:72px}
+.card{background:#0a0a0a;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:block}
+a.card:hover{border-color:#6b7280;color:inherit}
+.big{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin-top:24px}
+.big>a{display:block;background:#0b0e12}
+.big>a img{height:100%;object-fit:cover}
+.b{padding:24px}
+.tools{list-style:none;margin:18px 0 0;padding:0}
+.tools a{display:block;padding:12px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
+.tools b{display:block;font:400 17px/1.3 'Space Grotesk',system-ui,sans-serif;color:var(--soft)}
+.tools a:hover b{color:var(--hot)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.two p{font-size:15px}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px}
+.row img{border-radius:4px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.head a{padding:10px 0;color:var(--soft)}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:32px 0 44px;font-size:14px}
+@media(max-width:760px){.hero,.big,.two{grid-template-columns:minmax(0,1fr)}.hero{padding-top:40px}.big>a img{height:auto}.row{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding-top:56px}.b{padding:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="bg-dark">
-    <!-- Header -->
-    <header class="bg-dark border-b border-gray-800">
-        <nav class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <div class="flex justify-between items-center">
-                <h1 class="text-2xl font-space font-light text-soft-white tracking-tight">Adam Croft</h1>
-                <div class="space-x-6">
-                    <a href="#projects" class="font-mono font-light text-gray-300 hover:text-soft-white transition-colors tracking-tight">Projects</a>
-                    <a href="/photos.html" class="font-mono font-light text-gray-300 hover:text-soft-white transition-colors tracking-tight">Photos</a>
-                    <a href="#contact" class="font-mono font-light text-gray-300 hover:text-soft-white transition-colors tracking-tight">Contact</a>
-                </div>
-            </div>
-        </nav>
-    </header>
+<body>
+<header><div class="w">
+  <a class="brand" href="/">Adam Croft</a>
+  <nav><a href="#projects">Projects</a><a href="/photos.html">Photos</a><a href="#contact">Contact</a></nav>
+</div></header>
 
-    <!-- Hero Section -->
-    <section class="bg-dark">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-            <div class="text-center">
-                <h2 class="text-4xl font-space font-light text-soft-white sm:text-5xl tracking-tight">
-                    Project Logbook
-                </h2>
-                <p class="mt-4 text-xl font-mono font-light text-gray-300 tracking-tight">
-                    Building cool stuff with the boys
-                </p>
-            </div>
-        </div>
-    </section>
+<main class="w">
+<div class="hero">
+  <div><h1>Project Logbook</h1><p>Building cool stuff with the boys</p></div>
+  <ul class="log">
+    <li><a href="/photogrammetry_preview/"><time datetime="2026-12-31">31 Dec 2026</time><span>Made a map from 77 drone photos</span></a></li>
+    <li><a href="/themis/cad/"><time datetime="2026-12-28">28 Dec 2026</time><span>Themis 35 drone CAD, revision 5</span></a></li>
+    <li><a href="/themis/RL_eval/"><time datetime="2026-11-01">1 Nov 2026</time><span>First learned policy to beat the classical swarm controller</span></a></li>
+    <li><a href="/terrahawk_crash/"><time datetime="2026-09-27">27 Sep 2026</time><span>TerraHawk v1 crash: what broke and why</span></a></li>
+  </ul>
+</div>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-16 bg-dark">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-space font-light text-soft-white mb-8 tracking-tight">Projects</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Robotic Arm Project (NEW) -->
-                <div class="bg-darker rounded-lg overflow-hidden border border-gray-800 hover:border-gray-600 transition-colors">
-                    <a href="/robotic-arm.html" class="block">
-                        <img src="/api/placeholder/600/400" alt="Robotic Arm Project" class="w-full h-48 object-cover">
-                        <div class="p-6">
-                            <h3 class="text-xl font-space font-light text-soft-white tracking-tight">Robotic Arm Build and Policy Training</h3>
-                            <p class="mt-2 font-mono font-light text-gray-400">Custom 6-axis robotic arm with reinforcement learning capabilities for autonomous manipulation tasks.</p>
-                        </div>
-                    </a>
-                </div>
-                
-                <!-- EVTOL Project -->
-                <div class="bg-darker rounded-lg overflow-hidden border border-gray-800 hover:border-gray-600 transition-colors">
-                    <a href="/evtol.html" class="block">
-                        <img src="images/evtol-bank-right.jpg" alt="EVTOL Project" class="w-full h-48 object-cover">
-                        <div class="p-6">
-                            <h3 class="text-xl font-space font-light text-soft-white tracking-tight">Fixed-wing EVTOL Build</h3>
-                            <p class="mt-2 font-mono font-light text-gray-400">Electric Vertical Take-Off and Landing aircraft development combining fixed-wing efficiency with VTOL capabilities.</p>
-                        </div>
-                    </a>
-                </div>
+<section id="projects">
+  <h2>Drone swarm racing</h2>
+  <div class="card big">
+    <a href="/themis/" aria-label="Themis"><img src="images/home/themis.webp" width="1150" height="900" alt="3D model of the Themis 35 racing drone, with orange ducts and a white canopy"></a>
+    <div class="b">
+      <h3><a href="/themis/">Themis</a></h3>
+      <p>Four drones racing as a team, developed in simulation for a custom Raspberry Pi 5 and PX4 quad.</p>
+      <ul class="tools">
+        <li><a href="/swarm/"><b>Racing sim</b>The full control pipeline, with live controls</a></li>
+        <li><a href="/themis/cad/"><b>Drone CAD</b>3D model, parts list and build order</a></li>
+        <li><a href="/themis/track/"><b>Track model</b>Generates competition courses in 3D</a></li>
+        <li><a href="/themis/RL_eval/"><b>RL eval</b>Watch the trained swarm fly a course</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-                <!-- Themis Project -->
-                <div class="bg-darker rounded-lg overflow-hidden border border-gray-800 hover:border-gray-600 transition-colors">
-                    <a href="/themis/" class="block">
-                        <div class="w-full h-48 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
-                            <div style="width:80px;height:80px;border:2px solid rgba(255,255,255,0.15);border-radius:50%;position:relative;">
-                                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:2px;background:rgba(255,255,255,0.3);border-radius:1px;"></div>
-                                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg);width:40px;height:2px;background:rgba(255,255,255,0.3);border-radius:1px;"></div>
-                                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(45deg);width:40px;height:2px;background:rgba(255,255,255,0.3);border-radius:1px;"></div>
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-space font-light text-soft-white tracking-tight">Themis — Drone Swarm Racing</h3>
-                            <p class="mt-2 font-mono font-light text-gray-400">7-stage swarm control pipeline: racing sim, Pi 5 + PX4 quad build with interactive 3D CAD, and a physical track model.</p>
-                        </div>
-                    </a>
-                </div>
+<section>
+  <h2>More projects</h2>
+  <div class="two">
+    <a class="card" href="/evtol.html"><img src="images/home/evtol.webp" width="960" height="540" alt="View from the aircraft's tail as it banks over green fields"><div class="b"><h3>Fixed-wing EVTOL</h3><p>Takes off and lands like a drone, cruises like a plane.</p></div></a>
+    <a class="card" href="/photogrammetry_preview/"><img src="images/home/mapping.webp" width="960" height="540" alt="Aerial map showing a car park, a building, paths and a pond"><div class="b"><h3>Photogrammetry</h3><p>From overlapping drone photos to a finished map, step by step.</p></div></a>
+  </div>
+  <div class="two">
+    <a class="card b" href="/terrahawk_crash/"><h3>TerraHawk v1 crash report</h3><p>A lift-motor mount broke in the hover during tuning. The log shows what happened, second by second.</p></a>
+    <a class="card b" href="/robotic-arm.html"><h3>Robotic arm</h3><p>A custom 6-axis arm that learns manipulation tasks by trial and error.</p></a>
+  </div>
+</section>
 
-                <!-- Future Project -->
-                <div class="bg-darker rounded-lg overflow-hidden border border-gray-800">
-                    <img src="/api/placeholder/600/400" alt="Future Project" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-space font-light text-soft-white tracking-tight">Future Project</h3>
-                        <p class="mt-2 font-mono font-light text-gray-400">Coming soon.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section>
+  <div class="head"><h2>Photos</h2><a href="/photos.html">See all</a></div>
+  <a class="row" href="/photos.html" aria-label="See all photos">
+    <img src="images/home/p1.webp" width="520" height="400" loading="lazy" alt="On the phone beside the river at Settle hydro">
+    <img src="images/home/p2.webp" width="520" height="400" loading="lazy" alt="Standing in the forebay at Nethermills during turbine commissioning">
+    <img src="images/home/p3.webp" width="520" height="400" loading="lazy" alt="Lunchtime at the weir">
+    <img src="images/home/p4.webp" width="520" height="400" loading="lazy" alt="Flying the plane">
+  </a>
+</section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-16 bg-dark">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-space font-light text-soft-white mb-8 tracking-tight">Get in Touch</h2>
-            <div class="bg-darker rounded-lg p-8 border border-gray-800">
-                <p class="text-gray-400 font-mono font-light mb-4">
-                    Interested in collaborating or learning more about my work? Feel free to reach out.
-                </p>
-                <a href="mailto:your.email@example.com" class="inline-block bg-white bg-opacity-90 text-black px-6 py-3 rounded-lg hover:bg-opacity-100 transition-colors font-space font-light tracking-tight">
-                    Contact Me
-                </a>
-            </div>
-        </div>
-    </section>
+<section id="contact">
+  <h2>Get in touch</h2>
+  <p>Interested in collaborating or learning more about my work? Find me on <a href="https://github.com/adamcroft330" style="color:var(--soft);text-decoration:underline">GitHub</a>.</p>
+</section>
+</main>
 
-    <!-- Footer -->
-    <footer class="bg-dark border-t border-gray-800 text-white py-12">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center">
-                <p class="text-gray-400 font-mono font-light">© 2024 Adam Croft. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+<footer><div class="w">© 2026 Adam Croft</div></footer>
 </body>
 </html>
