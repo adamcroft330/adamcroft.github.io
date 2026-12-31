@@ -1,0 +1,8 @@
+# This site is for people who have the link. It should not appear in search results.
+# Every page carries a noindex tag. Pages are NOT blocked here on purpose:
+# a search engine has to be able to read a page to see its noindex tag.
+User-agent: Googlebot-Image
+Disallow: /
+
+User-agent: *
+Allow: /
