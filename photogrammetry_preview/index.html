@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photogrammetry Preview | Adam Croft</title>
+<meta name="description" content="How 77 overlapping drone photos become one finished map, step by step.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="From drone photos to a finished map">
+<meta property="og:description" content="How 77 overlapping drone photos become one finished map, step by step.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adamcroft.me/photogrammetry_preview/">
+<meta property="og:image" content="https://adamcroft.me/photogrammetry_preview/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--line:#1f2937;--soft:rgba(255,255,255,.92);--text:#b6bcc6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#111;color:var(--text);font:300 16px/1.65 'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.01em}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--soft)}
+h1,h2,.brand{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:300;color:var(--soft);letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.08}
+h2{font-size:clamp(26px,3.6vw,34px);line-height:1.15}
+p{margin:14px 0 0;max-width:62ch}
+.w{max-width:1024px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;padding-top:12px;padding-bottom:12px}
+header a{text-decoration:none;display:inline-block;padding:8px 0}
+.brand{font-size:24px}
+nav{display:flex;gap:22px}
+nav a{color:#d1d5db}
+header a:hover{color:#fff}
+.hero{padding-top:56px}
+.hero img{margin-top:28px;width:100%}
+.note{border:1px solid var(--line);background:#0a0a0a;border-radius:8px;padding:14px 18px;max-width:none}
+section{padding-top:80px}
+.step{display:block;font-size:15px;margin-bottom:8px}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:28px}
+.photos img{border-radius:4px;width:100%}
+.panel{margin:28px 0 0;background:#0a0a0a;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.panel img{width:100%}
+figcaption{padding:14px 18px;font-size:14px;border-top:1px solid var(--line)}
+.cmp{position:relative;aspect-ratio:1400/1172;--x:50%;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%}
+.cmp .top{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .under{clip-path:inset(0 0 0 var(--x))}
+.cmp i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.cmp i::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23111' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 15l-7 7 7 7M27 15l7 7-7 7'/%3E%3C/svg%3E")}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp input:focus-visible~i{outline:3px solid #7dd3fc;outline-offset:3px}
+.key{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:28px 0 0;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+dl div{background:#0a0a0a;padding:20px 18px;display:flex;flex-direction:column-reverse;justify-content:flex-end}
+dd{margin:0;font:300 clamp(26px,3.6vw,36px)/1.15 'Space Grotesk',system-ui,sans-serif;color:var(--soft);letter-spacing:-.03em}
+dt{font-size:14px;line-height:1.45;margin-top:6px}
+ul{margin:18px 0 0;padding-left:20px;max-width:66ch}
+li{margin-top:10px}
+footer{margin-top:88px;border-top:1px solid var(--line);padding:32px 0 44px;font-size:14px}
+@media(max-width:640px){.photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}dl{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding-top:60px}.hero{padding-top:36px}nav{gap:18px;font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="brand" href="/">Adam Croft</a>
+  <nav><a href="/#projects">Projects</a><a href="/photos.html">Photos</a><a href="/#contact">Contact</a></nav>
+</div></header>
+
+<main class="w">
+<div class="hero">
+  <h1>From drone photos to a finished map</h1>
+  <p>A drone takes dozens of overlapping photos. Software works out where each one was taken, rebuilds the ground in 3D, then flattens it into one map you can measure from. This is a full run, start to finish.</p>
+  <img src="img/map-2400.webp" srcset="img/map-1200.webp 1200w, img/map-2400.webp 2400w" sizes="(max-width:1024px) 100vw, 984px" width="2400" height="2008" alt="Finished aerial map of a park with a car park, a building, paths, meadow, a pond and woodland">
+  <p class="note">This preview uses public sample photos, not my own flight. The processing was run on my own Mac on 31 December 2026.</p>
+</div>
+
+<section>
+  <h2><span class="step">Step 1</span>Take overlapping photos</h2>
+  <p>77 photos, taken over 17 minutes. Each spot on the ground needs to appear in several of them. These are 12 of the 77.</p>
+  <div class="photos" id="photos"></div>
+</section>
+
+<section>
+  <h2><span class="step">Step 2</span>Work out where each photo was taken</h2>
+  <p>The software finds the same details in different photos and uses them to work out the camera’s position each time. All 77 photos were matched, using 59,421 shared points on the ground.</p>
+  <figure class="panel">
+    <img src="img/cameras.webp" width="1278" height="729" loading="lazy" alt="Overhead view of the matched ground points, with the camera positions joined up in the order they were flown">
+    <figcaption>Red markers are camera positions, joined in the order the photos were taken. The dots behind them are matched points.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="step">Step 3</span>Rebuild the ground in 3D</h2>
+  <p>With the camera positions known, it measures the shape of everything in view. That gave 14.9 million 3D points, which become a height map.</p>
+  <figure class="panel">
+    <img src="img/heights.webp" width="1400" height="1172" loading="lazy" alt="Height map of the same park. Trees stand out in green and yellow against the low purple ground">
+    <figcaption>Purple is low and yellow is high. There are 33 metres between the lowest and highest points. You can pick out the building, the parked cars and even the mown paths.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="step">Step 4</span>Flatten it into a finished map</h2>
+  <p>The photos are laid over the 3D shape and corrected, so the whole site is seen from straight above at one scale. Drag the slider to compare the map with the heights underneath.</p>
+  <figure class="panel">
+    <div class="cmp" id="cmp">
+      <img class="under" src="img/heights.webp" width="1400" height="1172" loading="lazy" alt="">
+      <img class="top" src="img/map-1200.webp" srcset="img/map-1200.webp 1200w, img/map-2400.webp 2400w" sizes="(max-width:1024px) 100vw, 984px" width="1200" height="1005" loading="lazy" alt="">
+      <input id="split" type="range" min="0" max="100" value="50" step="0.5" aria-label="Compare the finished map with the height map">
+      <i></i>
+    </div>
+    <figcaption class="key"><span>Left: finished map</span><span>Right: height map</span></figcaption>
+  </figure>
+  <p>Both files carry real-world coordinates, so they open in mapping software such as QGIS for measuring distances and areas.</p>
+</section>
+
+<section>
+  <h2>How this run went</h2>
+  <dl>
+    <div><dt>photos used</dt><dd>77 of 77</dd></div>
+    <div><dt>to process, on an M3 Max Mac</dt><dd>9 min</dd></div>
+    <div><dt>covered (0.046 km²)</dt><dd>4.6 ha</dd></div>
+    <div><dt>of ground per pixel</dt><dd>2.7 cm</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2>What to keep in mind</h2>
+  <ul>
+    <li>The edges are rougher than the middle, because fewer photos overlap there. On a real job you fly past the boundary and trim.</li>
+    <li>The position comes from the camera’s GPS alone. The software estimates it is within about 0.7 m sideways and 1.2 m in height, 90% of the time. That hasn’t been checked against measured points on the ground.</li>
+    <li>This site has paths, buildings and trees, which help photos match up. Plain, even ground is harder.</li>
+  </ul>
+</section>
+</main>
+
+<footer><div class="w">
+  Photos: <a href="https://github.com/OpenDroneMap/odm_data_aukerman">OpenDroneMap Aukerman sample set</a>, public domain (CC0), taken 29 June 2016. Processed with <a href="https://github.com/WebODM/ODX">ODX</a> 3.8.9.
+</div></footer>
+
+<script>
+{
+  const ids=['229','236','251','257','264','271','277','283','289','295','301','307'];
+  document.getElementById('photos').innerHTML=ids.map(n=>`<img src="img/dsc00${n}.webp" width="800" height="600" loading="lazy" alt="Raw drone photo DSC00${n}">`).join('');
+  const box=document.getElementById('cmp'),s=document.getElementById('split');
+  const set=()=>box.style.setProperty('--x',s.value+'%');
+  s.addEventListener('input',set);set();
+}
+</script>
+</body>
+</html>
