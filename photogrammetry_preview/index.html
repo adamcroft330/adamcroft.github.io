@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Photogrammetry Preview | Adam Croft</title>
-<meta name="description" content="How 77 overlapping drone photos become one finished map, step by step.">
+<meta name="description" content="How overlapping drone photos become a map you can measure, what it can be used for, and what is needed from the ground.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="From drone photos to a finished map">
 <meta property="og:description" content="How 77 overlapping drone photos become one finished map, step by step.">
@@ -58,6 +58,34 @@ ul{margin:18px 0 0;padding-left:20px;max-width:66ch}
 li{margin-top:10px}
 footer{margin-top:88px;border-top:1px solid var(--line);padding:32px 0 44px;font-size:14px}
 @media(max-width:640px){.photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}dl{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding-top:60px}.hero{padding-top:36px}nav{gap:18px;font-size:15px}}
+.jump{flex-wrap:wrap;gap:4px 22px;margin-top:18px}.jump a{padding:9px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#4b5563}
+section{scroll-margin-top:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid var(--line)}
+button{font:300 15px/1 'JetBrains Mono',ui-monospace,monospace;color:#d1d5db;background:#161a20;border:1px solid #374151;border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:#9ca3af;color:#fff}button[aria-pressed=true]{background:#ff9d3c;border-color:#ff9d3c;color:#111;font-weight:400}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
+.sp{flex:1}
+#m{display:block;width:100%;aspect-ratio:37635/31495;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.out{border-top:1px solid var(--line);padding:16px 18px}
+.out strong{display:block;font:300 clamp(28px,4.4vw,40px)/1.15 'Space Grotesk',system-ui,sans-serif;color:var(--soft);letter-spacing:-.03em}
+.out span{display:block;font-size:14px;margin-top:4px}
+#prof{display:block;width:100%;height:170px;margin-top:14px}
+#prof text{fill:#b6bcc6;font:300 13px 'JetBrains Mono',monospace}
+.uses{margin:24px 0 0;border-top:1px solid var(--line)}
+.uses div{display:grid;grid-template-columns:11em minmax(0,1fr) minmax(0,1fr);gap:6px 28px;padding:18px 0;border-bottom:1px solid var(--line)}
+.uses h3,.brief h3{font:400 19px/1.3 'Space Grotesk',system-ui,sans-serif;color:var(--soft);margin:0;letter-spacing:-.02em}
+.uses p{margin:0;font-size:15px}.uses p+p{color:var(--soft)}
+.brief{background:#0a0a0a;border:1px solid var(--line);border-radius:8px;padding:24px;margin-top:24px}
+.brief>p{font-size:15px}
+.brief ul{list-style:none;padding:0;margin:14px 0 0;max-width:none}
+.brief li{margin:0;border-top:1px solid var(--line)}
+.brief label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;padding:13px 0;cursor:pointer;font-size:15px;line-height:1.5}
+.brief input{width:22px;height:22px;margin:0;accent-color:#ff9d3c}
+.brief b{font-weight:400;color:var(--soft)}
+.brief .plain li{padding:12px 0;font-size:15px;line-height:1.5}
+.stop{border-color:#b45309}
+pre{overflow-x:auto;background:#111;border:1px solid var(--line);border-radius:6px;padding:14px 16px;font:300 14px/1.6 'JetBrains Mono',ui-monospace,monospace;color:#d1d5db;margin:14px 0 0}
+@media(max-width:640px){.uses div{grid-template-columns:minmax(0,1fr)}.brief{padding:20px 16px}.bar{padding:10px}button{padding:0 11px;font-size:14px}.sp{flex-basis:100%;height:0}}
 </style>
 </head>
 <body>
@@ -70,11 +98,12 @@ footer{margin-top:88px;border-top:1px solid var(--line);padding:32px 0 44px;font
 <div class="hero">
   <h1>From drone photos to a finished map</h1>
   <p>A drone takes dozens of overlapping photos. Software works out where each one was taken, rebuilds the ground in 3D, then flattens it into one map you can measure from. This is a full run, start to finish.</p>
+  <nav class="jump" aria-label="On this page"><a href="#process">How it’s made</a><a href="#measure">Measure it</a><a href="#uses">What it’s for</a><a href="#groundwork">Groundwork</a></nav>
   <img src="img/map-2400.webp" srcset="img/map-1200.webp 1200w, img/map-2400.webp 2400w" sizes="(max-width:1024px) 100vw, 984px" width="2400" height="2008" alt="Finished aerial map of a park with a car park, a building, paths, meadow, a pond and woodland">
   <p class="note">This preview uses public sample photos, not my own flight. The processing was run on my own Mac on 31 December 2026.</p>
 </div>
 
-<section>
+<section id="process">
   <h2><span class="step">Step 1</span>Take overlapping photos</h2>
   <p>77 photos, taken over 17 minutes. Each spot on the ground needs to appear in several of them. These are 12 of the 77.</p>
   <div class="photos" id="photos"></div>
@@ -94,7 +123,7 @@ footer{margin-top:88px;border-top:1px solid var(--line);padding:32px 0 44px;font
   <p>With the camera positions known, it measures the shape of everything in view. That gave 14.9 million 3D points, which become a height map.</p>
   <figure class="panel">
     <img src="img/heights.webp" width="1400" height="1172" loading="lazy" alt="Height map of the same park. Trees stand out in green and yellow against the low purple ground">
-    <figcaption>Purple is low and yellow is high. There are 33 metres between the lowest and highest points. You can pick out the building, the parked cars and even the mown paths.</figcaption>
+    <figcaption>Purple is low and yellow is high. The colours span 33 metres of height. You can pick out the building, the parked cars and even the mown paths.</figcaption>
   </figure>
 </section>
 
@@ -113,13 +142,70 @@ footer{margin-top:88px;border-top:1px solid var(--line);padding:32px 0 44px;font
   <p>Both files carry real-world coordinates, so they open in mapping software such as QGIS for measuring distances and areas.</p>
 </section>
 
+<section id="measure">
+  <h2>Measure it</h2>
+  <p>Every pixel has a real position and height, so you can measure straight off the map. These are real measurements from this run. Try the three examples, then tap the map to measure something yourself.</p>
+  <div class="panel">
+    <div class="bar">
+      <button id="b-area" aria-pressed="true">Area</button><button id="b-distance" aria-pressed="false">Distance</button><button id="b-height" aria-pressed="false">Height</button>
+      <span class="sp"></span>
+      <button id="undo">Undo</button><button id="clear">Clear</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="all">Whole map</button>
+    </div>
+    <svg id="m" role="img" aria-label="The finished map, with the current measurement drawn on it"></svg>
+    <div class="out"><div aria-live="polite"><strong id="val"></strong><span id="sub"></span></div><svg id="prof" hidden role="img" aria-label="Height along the line"></svg></div>
+  </div>
+  <p>As a rough check on the scale, the parking bays measure about 2.7 m wide on this map, and 9 ft (2.74 m) is a common size in the US, where the photos were taken. Heights are to the top of whatever is there, so trees hide the ground beneath them.</p>
+</section>
+
+<section id="uses">
+  <h2>What it’s for</h2>
+  <p>One flight gives one set of data, and different jobs use it in different ways.</p>
+  <div class="uses"><div><h3>Area</h3><p>Draw round it. Vegetation, bare ground, fields, ponds.</p><p>Outlines on the map with the hectares for each, and a table of totals.</p></div><div><h3>Length</h3><p>Trace it. Tracks, walls, fences, drains, boundaries.</p><p>Lines with lengths, for pricing fencing or drain work.</p></div><div><h3>Height and slope</h3><p>Read it from the height map. Trees, buildings, banks, gullies.</p><p>Height profiles, contour lines and a slope map.</p></div><div><h3>Volume</h3><p>Compare the surface with the ground around it. Spoil heaps, stockpiles, pits.</p><p>Cubic metres for each one.</p></div><div><h3>Change</h3><p>Fly the same site again and lay one map over the other.</p><p>What has spread, shrunk, moved or worn away, with the areas.</p></div><div><h3>Finding things</h3><p>Zoom in and mark them. Gaps in walls, fallen trees, wet patches.</p><p>Marked points with coordinates, to walk to with a phone or GPS.</p></div></div>
+  <p>These can be handed over as a PDF map to print, map files for mapping software, or a table of figures.</p>
+  <p class="note">So far I’ve made the map and the height map, and the measuring tool above works on both. The outlines, contours, volumes, change maps and PDF aren’t built yet. Change maps also need a second flight.</p>
+</section>
+
+<section id="groundwork">
+  <h2>Groundwork: what I need from you</h2>
+  <p>You do the site and the flying, and I do the planning and the mapping. The map can only be as good as the photos, so this is the part that matters most. Tick things off as you go. The ticks are saved on your phone.</p>
+
+  <div class="brief"><h3>1. Before the day, send me</h3><ul><li><label><input type="checkbox" id="a1"><span><b>Site boundary.</b> Draw it in Google Earth and save it as a KML file. Send one for each site.</span></label></li><li><label><input type="checkbox" id="a2"><span><b>Landowner’s permission.</b> Get it in writing, with the dates. Ask about livestock, public paths, power lines and masts.</span></label></li><li><label><input type="checkbox" id="a3"><span><b>Places to launch from.</b> Mark gateways or tracks you can reach, with open ground around them. The aircraft has to stay within 500 m of you, so a big site needs several.</span></label></li><li><label><input type="checkbox" id="a4"><span><b>Camera details, once.</b> Make and model, lens, and how the aircraft triggers it.</span></label></li><li><label><input type="checkbox" id="a5"><span><b>Aircraft details, once.</b> Take-off weight, cruise speed and real flight time.</span></label></li><li><label><input type="checkbox" id="a6"><span><b>Forecast wind, the day before.</b> Speed and direction. I use it to set the flight lines.</span></label></li></ul>
+    <p>I’ll send back a mission file for each launch point, a map of the routes to open in Google Earth, and the number of photos to expect from each block.</p></div>
+
+  <div class="brief stop"><h3>Don’t fly if</h3><ul class="plain">
+    <li>the landowner has said no, or hasn’t answered</li>
+    <li>gusts are over 8 m/s (18 mph), or it’s raining or misty</li>
+    <li>the grass or heather is dry, or the Fire Severity Index is 3 or more</li>
+    <li>it’s moorland in nesting season, March to July</li>
+    <li>I haven’t confirmed the mission uses our real camera and aircraft figures</li>
+    <li>it’s paid work and the insurance isn’t in place</li></ul>
+    <p>The weather, fire and nesting limits are our own cautious ones. By law you also need a Flyer ID, an Operator ID shown on the aircraft, to stay below 120 m, to keep the aircraft in sight, and to keep 50 m from people who aren’t involved and 150 m from residential, recreational, commercial and industrial areas. Paid work needs third-party insurance. Read the <a href="https://www.caa.co.uk/drones/getting-started-with-drones-and-model-aircraft/drone-code/">CAA Drone Code</a> for the full rules.</p></div>
+
+  <div class="brief"><h3>2. On the day</h3><ul><li><label><input type="checkbox" id="b1"><span><b>Look over the site first.</b> Check the launch spot is clear and look for anything tall. The planning doesn’t know about trees, masts or power lines.</span></label></li><li><label><input type="checkbox" id="b2"><span><b>Set the camera.</b> Full-size JPEGs, no zoom, focus locked on something far away, and a shutter speed of 1/1000 or faster. Leave the settings alone all day.</span></label></li><li><label><input type="checkbox" id="b3"><span><b>Check the camera’s date and time.</b> A few minutes out is fine, but don’t change it part way through.</span></label></li><li><label><input type="checkbox" id="b4"><span><b>Start with an empty camera card.</b> Don’t wipe the flight controller’s card. It holds the crash cut-off script and the ground heights the aircraft needs for the site.</span></label></li><li><label><input type="checkbox" id="b5"><span><b>Check the aircraft.</b> Battery charged, main fuse fitted, no bare terminals, geofence on, and the motor cut-off switch tested with the props off.</span></label></li><li><label><input type="checkbox" id="b6"><span><b>Load the mission and look it over.</b> Use the file for the launch point you’re standing at.</span></label></li><li><label><input type="checkbox" id="b7"><span><b>Fly the whole block.</b> Don’t change the height or speed part way. If you have to stop early, note it and fly that block again.</span></label></li><li><label><input type="checkbox" id="b8"><span><b>Check before you leave.</b> Compare the number of photos with the number I gave you, then zoom in on a few to check they’re sharp. Going back costs far more than flying again now.</span></label></li></ul></div>
+
+  <div class="brief"><h3>3. Afterwards, send me</h3><ul><li><label><input type="checkbox" id="c1"><span><b>Every photo, straight off the card.</b> Don’t edit, crop, rename or delete any, even the bad ones. Don’t send them through a messaging app, because that shrinks them and can remove the time each was taken.</span></label></li><li><label><input type="checkbox" id="c2"><span><b>The flight log for every flight.</b> These are the <b>.bin</b> files on the flight controller’s card, in APM/LOGS. Without them I can’t position the photos accurately.</span></label></li><li><label><input type="checkbox" id="c3"><span><b>Short notes.</b> Which block each flight covered, take-off times, the weather, and anything that went wrong.</span></label></li><li><label><input type="checkbox" id="c4"><span><b>Keep the cards as they are</b> until I tell you the map has worked.</span></label></li></ul>
+    <p>Put it all in one folder for each site and day, like this:</p>
+<pre>high-farm_2027-02-14/
+  block_01/   photos from launch point 1
+  block_02/   photos from launch point 2
+  logs/       every .bin file
+  notes.txt</pre>
+    <p>Each block is likely to be a few gigabytes, so use a shared drive or a memory stick.</p></div>
+
+  <div class="brief"><h3>4. Once there’s a draft map</h3>
+    <p>I’ll send you a draft with patches marked on it. Walk to a sample of them and tell me what’s really growing there, with a phone photo of each. The map shows where things are, but only someone on the ground can confirm what they are.</p></div>
+
+  <p><b style="font-weight:400;color:var(--soft)">First job:</b> one practice block of about 20 hectares over damp grass, so we can test the whole process before a real site.</p>
+  <p><button id="reset">Clear all ticks</button></p>
+</section>
+
 <section>
   <h2>How this run went</h2>
   <dl>
     <div><dt>photos used</dt><dd>77 of 77</dd></div>
     <div><dt>to process, on an M3 Max Mac</dt><dd>9 min</dd></div>
-    <div><dt>covered (0.046 km²)</dt><dd>4.6 ha</dd></div>
-    <div><dt>of ground per pixel</dt><dd>2.7 cm</dd></div>
+    <div><dt>on the finished map</dt><dd>9.1 ha</dd></div>
+    <div><dt>of ground per map pixel</dt><dd>5 cm</dd></div>
   </dl>
 </section>
 
@@ -144,6 +230,61 @@ footer{margin-top:88px;border-top:1px solid var(--line);padding:32px 0 44px;font
   const box=document.getElementById('cmp'),s=document.getElementById('split');
   const set=()=>box.style.setProperty('--x',s.value+'%');
   s.addEventListener('input',set);set();
+}
+{
+  const W=376.35,H=314.95,NS='http://www.w3.org/2000/svg',$=i=>document.getElementById(i);
+  const EX={"area":[[187.5,210.5],[191,210],[195,212],[200,212],[204,213],[205.3,216],[207,219],[209,221],[210,225],[209,227.5],[206,229],[205,232],[203,235],[199,235.5],[196,238],[192,239],[189.5,237],[188,233.5],[186,230.5],[186,227],[184.5,224],[182.5,220],[182.5,217],[185,214.5]],"distance":[[92.6,156.1],[99.8,151.6],[106.6,147.2],[113.4,144.7],[120.9,144.5],[130.4,144.9],[137.2,144.8],[145.4,143.0],[153.5,139.6],[159.0,135.3],[163.0,129.8],[165.1,125.1],[168.5,118.7],[173.9,114.6],[180.7,113.0],[188.9,114.2],[196.4,117.6],[201.1,121.7],[203.8,125.8]],"height":[[184.2,132],[184.8,165]]},TILES=["0-0","0-1","0-2","0-3","0-4","1-0","1-1","1-2","1-3","1-4","1-5","2-0","2-1","2-2","2-3","2-4","2-5","3-0","3-1","3-2","3-3","3-4","3-5","4-0","4-1","4-2","4-3","4-4","4-5"];
+  const VIEW={area:[166,197,62],distance:[80,80,136],height:[158,130,53]};
+  const NAME={area:'the dark green thicket',distance:'the pale path',height:'a line across two trees'};
+  const svg=$('m'),prof=$('prof');let mode='area',pts=[],own=false,v={x:0,y:0,w:W},hd=null,active=false;
+  const el=(p,n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+  const img=(h,x,y,w,hh)=>el(svg,'image',{href:h,x,y,width:w,height:hh,preserveAspectRatio:'none'});
+  img('img/map-2400.webp',0,0,W,H);const tiles=el(svg,'g',{}),draw=el(svg,'g',{}),seen={};
+  const clamp=()=>{v.w=Math.min(W,Math.max(16,v.w));const h=v.w*H/W;v.x=Math.min(W-v.w,Math.max(0,v.x));v.y=Math.min(H-h,Math.max(0,v.y))};
+  const len=(p,close)=>p.reduce((s,a,i)=>{const b=p[i+1]||(close?p[0]:null);return b?s+Math.hypot(a[0]-b[0],a[1]-b[1]):s},0);
+  const area=p=>Math.abs(p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1]},0))/2;
+  const f=(n,d)=>n.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const say=(a,b)=>{$('val').textContent=a;$('sub').textContent=b};
+  function loadHeights(){if(hd)return hd;return hd=new Promise((ok,no)=>{const i=new Image;i.onload=()=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0);const d=g.getImageData(0,0,i.width,i.height).data;ok((x,y)=>{const k=(Math.min(i.height-1,Math.max(0,Math.floor(y/H*i.height)))*i.width+Math.min(i.width-1,Math.max(0,Math.floor(x/W*i.width))))*4,z=d[k]*256+d[k+1];return z?z/100:null})};i.onerror=()=>{hd=null;no()};i.src='img/heights-data.png'})}
+  async function profile(){const mine=pts.slice(),was=mode;let at;try{at=await loadHeights()}catch{say('Heights didn’t load','Check your connection and try again.');return}
+    if(was!==mode||mine.length!==pts.length||mine.some((p,i)=>p!==pts[i]))return;
+    const L=len(mine),z=[];let d0=0;for(let i=0;i<mine.length-1;i++){const [a,b]=[mine[i],mine[i+1]],l=Math.hypot(a[0]-b[0],a[1]-b[1]),n=Math.max(2,Math.ceil(l/.25));for(let k=0;k<=n;k++){const t=k/n;z.push([d0+l*t,at(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)])}d0+=l}
+    const g=z.filter(p=>p[1]!==null);if(g.length<2||L<.5){say('No heights here','Try a line inside the map.');prof.setAttribute('hidden','');return}
+    let lo=Infinity,hi=-Infinity;for(const p of g){lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1])}
+    say(f(hi-lo,1)+' m',(own?'':'Example: '+NAME.height+'. ')+'From the lowest to the highest point along a '+f(L,0)+' m line.');
+    prof.removeAttribute('hidden');prof.replaceChildren();const w=prof.clientWidth,h=170,l=46,b=24,t=12,top=Math.max(hi-lo,1),X=m=>l+(w-l-8)*m/L,Y=q=>h-b-(h-b-t)*(q-lo)/top;
+    for(const q of [0,top/2,top]){el(prof,'line',{x1:l,x2:w-8,y1:Y(lo+q),y2:Y(lo+q),stroke:'#1f2937'});el(prof,'text',{x:l-6,y:Y(lo+q)+4,'text-anchor':'end'}).textContent=f(q,0)+' m'}
+    const line=g.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L');
+    el(prof,'path',{d:'M'+X(g[0][0])+' '+Y(lo)+'L'+line+'L'+X(g[g.length-1][0])+' '+Y(lo)+'Z',fill:'#ff9d3c','fill-opacity':.22});el(prof,'path',{d:'M'+line,fill:'none',stroke:'#ff9d3c','stroke-width':2,'stroke-linejoin':'round'});
+    el(prof,'text',{x:l,y:h-4}).textContent='0 m';el(prof,'text',{x:w-8,y:h-4,'text-anchor':'end'}).textContent=f(L,0)+' m along the line'}
+  function paint(){clamp();const h=v.w*H/W,u=v.w/(svg.clientWidth||900);svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${h}`);svg.style.touchAction=active&&v.w<W?'none':'pan-y';
+    if(u/(window.devicePixelRatio||1)<.14)for(const t of TILES){if(seen[t])continue;const [r,c]=t.split('-').map(Number),x=c*64,y=r*64;if(x<v.x+v.w&&x+64>v.x&&y<v.y+h&&y+64>v.y){seen[t]=1;el(tiles,'image',{href:'img/t/'+t+'.webp',x,y,width:Math.min(64,W-x),height:Math.min(64,H-y),preserveAspectRatio:'none'})}}
+    draw.replaceChildren();if(pts.length>1){const a={points:pts.map(p=>p.join(',')).join(' '),'stroke-linejoin':'round','stroke-linecap':'round',fill:mode==='area'?'#ff9d3c':'none','fill-opacity':.28},n=mode==='area'&&pts.length>2?'polygon':'polyline';el(draw,n,{...a,stroke:'#111','stroke-width':6*u,'stroke-opacity':.55});el(draw,n,{...a,'fill-opacity':0,stroke:'#ff9d3c','stroke-width':3*u})}
+    if(own||mode==='height')for(const p of pts)el(draw,'circle',{cx:p[0],cy:p[1],r:6*u,fill:'#fff',stroke:'#111','stroke-width':2*u})}
+  function tell(){prof.setAttribute('hidden','');const ex=own?'':'Example: '+NAME[mode]+'. ';
+    if(!pts.length)return say('Tap the map',mode==='area'?'Tap round the edge of something to get its area.':mode==='distance'?'Tap along something to get its length.':'Tap a start and an end to see the heights between them.');
+    if(mode==='area')return pts.length<3?say('Keep going','An area needs at least three points.'):say(f(area(pts),0)+' m²',ex+f(area(pts)/1e4,3)+' hectares, '+f(len(pts,true),0)+' m round the edge.');
+    if(pts.length<2)return say('Keep going','Tap a second point.');
+    if(mode==='distance')return say(f(len(pts),1)+' m',ex+'Measured flat, along the line drawn.');
+    say('Working it out','Loading the heights.');profile()}
+  function show(m){mode=m;own=false;pts=EX[m].map(p=>p.slice());const [x,y,w]=VIEW[m];v={x,y,w};for(const k in EX)$('b-'+k).setAttribute('aria-pressed',k===m);paint();tell()}
+  for(const k in EX)$('b-'+k).onclick=()=>show(k);
+  const zoom=k=>{const h=H/W,cx=v.x+v.w/2,cy=v.y+v.w*h/2;v.w=Math.min(W,Math.max(16,v.w*k));v.x=cx-v.w/2;v.y=cy-v.w*h/2;active=true;paint()};
+  $('zin').onclick=()=>zoom(.6);$('zout').onclick=()=>zoom(1/.6);$('all').onclick=()=>{v={x:0,y:0,w:W};paint()};
+  $('clear').onclick=()=>{pts=[];own=true;paint();tell()};$('undo').onclick=()=>{if(own){pts.pop()}else{pts=[];own=true}paint();tell()};
+  let d=null;svg.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button)return;d={x:e.clientX,y:e.clientY,vx:v.x,vy:v.y,m:false};svg.setPointerCapture(e.pointerId)});
+  svg.addEventListener('pointermove',e=>{if(!d||!e.isPrimary)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)>7)d.m=true;if(d.m&&v.w<W&&(active||e.pointerType==='mouse')){const u=v.w/svg.clientWidth;v.x=d.vx-dx*u;v.y=d.vy-dy*u;paint()}});
+  svg.addEventListener('pointercancel',()=>d=null);
+  svg.addEventListener('pointerup',e=>{if(!d||!e.isPrimary)return;const moved=d.m;d=null;if(moved)return;active=true;const b=svg.getBoundingClientRect(),u=v.w/b.width,p=[v.x+(e.clientX-b.left)*u,v.y+(e.clientY-b.top)*u];if(!own){own=true;pts=[]}pts.push(p);paint();tell()});
+  document.addEventListener('pointerdown',e=>{if(active&&!e.target.closest('#measure')){active=false;paint()}});
+  let last=0;const ro=new ResizeObserver(()=>{const w=svg.clientWidth;if(w!==last){last=w;paint();if(mode==='height'&&pts.length>1)profile()}});show('area');ro.observe(svg);
+}
+{
+  const K='groundwork-ticks',all=[...document.querySelectorAll('#groundwork input')];let on=[];
+  try{on=JSON.parse(localStorage.getItem(K))||[]}catch{}
+  all.forEach(c=>{c.checked=on.includes(c.id);c.onchange=save});
+  function save(){try{localStorage.setItem(K,JSON.stringify(all.filter(c=>c.checked).map(c=>c.id)))}catch{}}
+  document.getElementById('reset').onclick=()=>{all.forEach(c=>c.checked=false);save()};
 }
 </script>
 </body>
