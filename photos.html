@@ -1,205 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photos | Adam Croft</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@200;300;400&display=swap" rel="stylesheet">
-    <style>
-        .font-space {
-            font-family: 'Space Grotesk', sans-serif;
-        }
-        .font-mono {
-            font-family: 'JetBrains Mono', monospace;
-        }
-        body {
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 300;
-            background-color: #111111;
-        }
-        .bg-dark {
-            background-color: #111111;
-        }
-        .bg-darker {
-            background-color: #0a0a0a;
-        }
-        .text-soft-white {
-            color: rgba(255, 255, 255, 0.92);
-        }
-        .lightbox {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.9);
-            z-index: 1000;
-            cursor: pointer;
-        }
-        .lightbox.active {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .lightbox img {
-            max-width: 90%;
-            max-height: 90vh;
-            object-fit: contain;
-        }
-        .photo-container {
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-        .photo-container:hover {
-            transform: scale(1.02);
-        }
-        .close-button {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            color: white;
-            font-size: 24px;
-            cursor: pointer;
-            z-index: 1001;
-            width: 40px;
-            height: 40px;
-            background-color: rgba(0, 0, 0, 0.5);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color 0.2s;
-        }
-        .close-button:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photos | Adam Croft</title>
+<meta name="description" content="Project highlights and good times.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link href="/site.css" rel="stylesheet">
 </head>
-<body class="bg-dark">
-    <!-- Header -->
-    <header class="bg-dark border-b border-gray-800">
-        <nav class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <div class="flex justify-between items-center">
-                <h1 class="text-2xl font-space font-light text-soft-white tracking-tight">
-                    <a href="/">Adam Croft</a>
-                </h1>
-                <div class="space-x-6">
-                    <a href="/#projects" class="font-mono font-light text-gray-300 hover:text-soft-white transition-colors tracking-tight">Projects</a>
-                    <a href="/photos.html" class="font-mono font-light text-gray-300 hover:text-soft-white transition-colors tracking-tight">Photos</a>
-                    <a href="/#contact" class="font-mono font-light text-gray-300 hover:text-soft-white transition-colors tracking-tight">Contact</a>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Photos Header -->
-    <section class="bg-dark pt-16">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-space font-light text-soft-white tracking-tight mb-4">Photos</h2>
-                <p class="text-xl font-mono font-light text-gray-400">Project highlights and good times~</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Photo Grid -->
-    <section class="bg-dark pb-16">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Photo 1 -->
-                <div class="bg-darker rounded-lg overflow-hidden photo-container" onclick="openLightbox('/images/Settle-hydro-1.JPG')">
-                    <img src="/images/Settle-hydro-1.JPG" alt="In demand" class="w-full h-64 object-cover">
-                    <div class="p-4">
-                        <p class="font-mono font-light text-gray-400 text-sm">'In demand'</p>
-                    </div>
-                </div>
-
-                <!-- Photo 2 -->
-                <div class="bg-darker rounded-lg overflow-hidden photo-container" onclick="openLightbox('/images/nethermills-forebay.jpg')">
-                    <img src="/images/nethermills-forebay.jpg" alt="Hydro turbine commissioning" class="w-full h-64 object-cover">
-                    <div class="p-4">
-                        <p class="font-mono font-light text-gray-400 text-sm">Hydro turbine commissioning</p>
-                    </div>
-                </div>
-
-                <!-- Photo 3 -->
-                <div class="bg-darker rounded-lg overflow-hidden photo-container" onclick="openLightbox('/images/settle-boys.jpg')">
-                    <img src="/images/settle-boys.jpg" alt="One sunny lunchtime at the weir" class="w-full h-64 object-cover">
-                    <div class="p-4">
-                        <p class="font-mono font-light text-gray-400 text-sm">One sunny lunchtime at the weir</p>
-                    </div>
-                </div>
-
-                <!-- Photo 4 -->
-                <div class="bg-darker rounded-lg overflow-hidden photo-container" onclick="openLightbox('/images/controlling_plane.jpg')">
-                    <img src="/images/controlling_plane.jpg" alt="The fun part" class="w-full h-64 object-cover">
-                    <div class="p-4">
-                        <p class="font-mono font-light text-gray-400 text-sm">The fun part</p>
-                    </div>
-                </div>
-
-                <!-- Photo 5 -->
-                <div class="bg-darker rounded-lg overflow-hidden photo-container" onclick="openLightbox('/images/evtol-on-wall.jpg')">
-                    <img src="/images/evtol-on-wall.jpg" alt="Fixed-wing EVTOL" class="w-full h-64 object-cover">
-                    <div class="p-4">
-                        <p class="font-mono font-light text-gray-400 text-sm">Fixed-wing EVTOL</p>
-                    </div>
-                </div>
-
-                <!-- Photo 6 -->
-                <div class="bg-darker rounded-lg overflow-hidden photo-container" onclick="openLightbox('/images/rod-cutting.HEIC')">
-                    <img src="/images/rod-cutting.HEIC" alt="Grinding carbon rod" class="w-full h-64 object-cover">
-                    <div class="p-4">
-                        <p class="font-mono font-light text-gray-400 text-sm">Grinding carbon rod in living room..</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Lightbox -->
-    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-        <span class="close-button" onclick="closeLightbox()">×</span>
-        <img id="lightbox-img" src="" alt="Full size image">
-    </div>
-
-    <!-- Footer -->
-    <footer class="bg-dark border-t border-gray-800 text-white py-12">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center">
-                <p class="text-gray-400 font-mono font-light">© 2024 Adam Croft. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        function openLightbox(imageSrc) {
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImg = document.getElementById('lightbox-img');
-            lightboxImg.src = imageSrc;
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeLightbox() {
-            const lightbox = document.getElementById('lightbox');
-            lightbox.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        // Close lightbox with escape key
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeLightbox();
-            }
-        });
-
-        // Prevent click on image from closing lightbox
-        document.getElementById('lightbox-img').addEventListener('click', function(e) {
-            e.stopPropagation();
-        });
-    </script>
+<body>
+<header class="top"><a href="/">Adam Croft</a><nav><a href="/photos.html">Photos</a><a href="https://github.com/adamcroft330">GitHub</a></nav></header>
+<main class="page">
+<h1>Photos</h1>
+<p class="line">Project highlights and good times~</p>
+<div class="pics">
+  <figure><img src="/images/photos/in-demand.webp" width="1400" height="1050" alt="On the phone with a laptop beside the river at Settle hydro"><figcaption>‘In demand’</figcaption></figure>
+  <figure><img src="/images/photos/turbine.webp" width="1400" height="788" loading="lazy" alt="Standing in the forebay at Nethermills in waders and a hard hat"><figcaption>Hydro turbine commissioning</figcaption></figure>
+  <figure><img src="/images/photos/weir.webp" width="1280" height="720" loading="lazy" alt="Three of us in the sun, two in hi-vis and hard hats"><figcaption>One sunny lunchtime at the weir</figcaption></figure>
+  <figure><img src="/images/photos/carbon-rod.webp" width="1200" height="1600" loading="lazy" alt="Cutting a carbon rod with a rotary tool in a mask and glasses, with the aircraft’s tail on the table"><figcaption>Grinding carbon rod in living room..</figcaption></figure>
+  <figure><img src="/images/photos/fun-part.webp" width="1080" height="1911" loading="lazy" alt="Flying in goggles from the edge of a moorland road"><figcaption>The fun part</figcaption></figure>
+  <figure><img src="/images/photos/evtol-on-wall.webp" width="1400" height="2940" loading="lazy" alt="The black foam aircraft hanging nose down on a wall, with its green and blue propellers"><figcaption>Fixed-wing EVTOL</figcaption></figure>
+</div>
+</main>
 </body>
 </html>

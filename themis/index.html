@@ -1,140 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Themis | Drone Swarm Racing</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@200;300;400&display=swap" rel="stylesheet">
-    <style>
-        .font-space { font-family: 'Space Grotesk', sans-serif; }
-        body { font-family: 'JetBrains Mono', monospace; font-weight: 300; background-color: #111111; color: rgba(255,255,255,0.92); }
-        .bg-darker { background-color: #0a0a0a; }
-        .text-soft-white { color: rgba(255,255,255,0.92); }
-        .card { transition: border-color 0.15s, transform 0.15s; }
-        .card:hover { border-color: rgba(255,255,255,0.4) !important; transform: translateY(-2px); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Themis | Drone Swarm Racing</title>
+<meta name="description" content="Four small drones racing as a team, developed in simulation for a custom Raspberry Pi 5 and PX4 quad.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link href="/site.css" rel="stylesheet">
+<style>
+.th{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(22px,3vw,36px)}
+.th>div{background:var(--grey);padding:28px}
+.th .rows{margin:0}.th .rows li:first-child a{border-top:0}
+@media(max-width:800px){.th{display:block}.th>div{margin:0 calc(50% - 50vw)}.th .rows{margin-top:10px}}
+</style>
 </head>
 <body>
-    <header class="bg-dark border-b border-gray-800">
-        <nav class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <div class="flex justify-between items-center">
-                <h1 class="text-2xl font-space font-light text-soft-white tracking-tight">
-                    <a href="/" class="text-gray-300 hover:text-soft-white transition-colors">Adam Croft</a>
-                    <span class="text-gray-600 mx-2">/</span>
-                    Themis
-                </h1>
-                <a href="/" class="font-mono font-light text-gray-300 hover:text-soft-white transition-colors tracking-tight">← Back to projects</a>
-            </div>
-        </nav>
-    </header>
-
-    <section class="bg-dark">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-            <p class="text-xs text-gray-500 mb-4 font-mono">DRONE SWARM RACING · CONTROL STACK · HARDWARE</p>
-            <h2 class="text-4xl font-space font-light text-soft-white sm:text-5xl tracking-tight">Themis</h2>
-            <p class="mt-4 max-w-2xl text-gray-400 font-mono font-light leading-relaxed">
-                A 7-stage control pipeline for multi-drone swarm racing: perception → local track model →
-                path planner → formation → swarm → safety → autopilot. Developed in simulation, then
-                deployed on a custom 250mm quad (Raspberry Pi 5 + PX4) chasing a physical track model.
-            </p>
-            <div class="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-xs text-gray-500 font-mono">
-                <span>7-stage pipeline</span><span>·</span>
-                <span>Pi 5 + Pixhawk 6C Mini</span><span>·</span>
-                <span>PX4 / MAVLink</span><span>·</span>
-                <span>250mm bounding cube</span>
-            </div>
-        </div>
-    </section>
-
-    <section class="py-16 bg-dark">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-
-                <div class="card bg-darker rounded-lg overflow-hidden border border-gray-800 cursor-pointer">
-                    <a href="/swarm/" class="block h-full flex flex-col">
-                        <div class="h-40 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
-                            <div class="text-center">
-                                <div class="text-3xl mb-1">▦</div>
-                                <div class="text-xs text-gray-400 font-mono">interactive sim</div>
-                            </div>
-                        </div>
-                        <div class="p-6 flex-1 flex flex-col">
-                            <h3 class="text-xl font-space font-light text-soft-white tracking-tight">Racing Sim</h3>
-                            <p class="mt-2 flex-1 font-mono font-light text-gray-400 text-sm">
-                                Web bench for the full pipeline — 2D top-down + 3D FPV views, live knobs,
-                                auto-tuner, educational walkthrough of every stage.
-                            </p>
-                            <p class="mt-4 text-xs text-gray-500 font-mono">open sim →</p>
-                        </div>
-                    </a>
-                </div>
-
-                <div class="card bg-darker rounded-lg overflow-hidden border border-gray-800 cursor-pointer">
-                    <a href="/themis/cad/" class="block h-full flex flex-col">
-                        <div class="h-40 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
-                            <div class="text-center">
-                                <div class="text-3xl mb-1">⊙</div>
-                                <div class="text-xs text-gray-400 font-mono">interactive 3D viewer</div>
-                            </div>
-                        </div>
-                        <div class="p-6 flex-1 flex flex-col">
-                            <h3 class="text-xl font-space font-light text-soft-white tracking-tight">Drone CAD</h3>
-                            <p class="mt-2 flex-1 font-mono font-light text-gray-400 text-sm">
-                                Themis 35 on two frames, our custom 3.5-inch ducted frame and the GEPRC CineLog35 V2 —
-                                Raspberry Pi 5, Pixhawk 6C Mini (PX4), tape camera, H-Flow, Mightycam, UWB. Exploded views, full BOMs.
-                            </p>
-                            <p class="mt-4 text-xs text-gray-500 font-mono">open 3D model →</p>
-                        </div>
-                    </a>
-                </div>
-
-                <div class="card bg-darker rounded-lg overflow-hidden border border-gray-800 cursor-pointer">
-                    <a href="/themis/track/" class="block h-full flex flex-col">
-                        <div class="h-40 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
-                            <div class="text-center">
-                                <div class="text-3xl mb-1">∿</div>
-                                <div class="text-xs text-gray-400 font-mono">course generator + 3D</div>
-                            </div>
-                        </div>
-                        <div class="p-6 flex-1 flex flex-col">
-                            <h3 class="text-xl font-space font-light text-soft-white tracking-tight">Track Model</h3>
-                            <p class="mt-2 flex-1 font-mono font-light text-gray-400 text-sm">
-                                Generated competition course per the brief addendum — 900 mm green-tape
-                                corridor, bends, 90° turns, 900→600 mm narrowings and an overhead hurdle.
-                            </p>
-                            <p class="mt-4 text-xs text-gray-500 font-mono">open track model →</p>
-                        </div>
-                    </a>
-                </div>
-
-                <div class="card bg-darker rounded-lg overflow-hidden border border-gray-800 cursor-pointer">
-                    <a href="/themis/RL_eval/" class="block h-full flex flex-col">
-                        <div class="h-40 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
-                            <div class="text-center">
-                                <div class="text-3xl mb-1">◉</div>
-                                <div class="text-xs text-gray-400 font-mono">live env · raylib / wasm</div>
-                            </div>
-                        </div>
-                        <div class="p-6 flex-1 flex flex-col">
-                            <h3 class="text-xl font-space font-light text-soft-white tracking-tight">RL Eval</h3>
-                            <p class="mt-2 flex-1 font-mono font-light text-gray-400 text-sm">
-                                The PufferLib training environment running in the browser: four drones, random
-                                addendum courses, classical planner + bounded RL residual, PX4-style physics.
-                            </p>
-                            <p class="mt-4 text-xs text-gray-500 font-mono">watch a run →</p>
-                        </div>
-                    </a>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <footer class="bg-dark border-t border-gray-800 text-white py-12">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p class="text-gray-400 font-mono font-light text-sm">themis · swarm racing control stack</p>
-        </div>
-    </footer>
+<header class="top"><a href="/">Adam Croft</a><nav><a href="/photos.html">Photos</a><a href="https://github.com/adamcroft330">GitHub</a></nav></header>
+<main class="page">
+<h1>Themis</h1>
+<p class="line">Four small drones racing as a team, developed in simulation for a custom Raspberry Pi 5 and PX4 quad.</p>
+<div class="th">
+<div><img src="/images/home/themis-cut.webp" width="1000" height="899" alt="3D model of the Themis drone, with orange ducts and a white canopy"></div>
+<ul class="rows">
+  <li><a href="/swarm/"><span><b>Racing sim</b>The full control pipeline, with live controls</span></a></li>
+  <li><a href="/themis/cad/"><span><b>Drone CAD</b>3D model, parts list and build order</span></a></li>
+  <li><a href="/themis/track/"><span><b>Track model</b>Generates competition courses in 3D</span></a></li>
+  <li><a href="/themis/RL_eval/"><span><b>RL eval</b>Watch the trained swarm fly a course</span></a></li>
+</ul>
+</div>
+<a class="next" href="/evtol.html">Next<b>Fixed-wing EVTOL</b></a>
+</main>
 </body>
 </html>

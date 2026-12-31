@@ -1,120 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Adam Croft | Project Logbook</title>
-<meta name="description" content="Adam Croft's project logbook: racing drones, aircraft, mapping and robotics.">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adam Croft</title>
+<meta name="description" content="Adam Croft’s projects: racing drones, an EVTOL aircraft, aerial mapping and a robotic arm.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link href="/site.css" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--line:#1f2937;--soft:rgba(255,255,255,.92);--text:#b6bcc6;--hot:#ff9d3c}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:#111;color:var(--text);font:300 16px/1.6 'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.01em}
-img{display:block;width:100%;height:auto}
-a{color:inherit;text-decoration:none}
-h1,h2,h3,.brand{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:300;color:var(--soft);letter-spacing:-.025em;margin:0;line-height:1.12}
-h1{font-size:clamp(38px,7vw,60px)}
-h2{font-size:clamp(26px,3.4vw,32px)}
-h3{font-size:22px}
-p{margin:10px 0 0}
-.w{max-width:1064px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid var(--line)}
-header .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding-top:12px;padding-bottom:12px}
-header a{padding:8px 0}
-.brand{font-size:24px}
-nav{display:flex;gap:22px;color:#d1d5db}
-a:hover{color:#fff}
-a:focus-visible{outline:2px solid var(--hot);outline-offset:4px;border-radius:4px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 56px;padding-top:64px;align-items:end}
-.hero p{font-size:19px}
-.log{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.log a{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
-.log time{color:#8b93a1}
-section{padding-top:72px}
-.card{background:#0a0a0a;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:block}
-a.card:hover{border-color:#6b7280;color:inherit}
-.big{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin-top:24px}
-.big>a{display:block;background:#0b0e12}
-.big>a img{height:100%;object-fit:cover}
-.b{padding:24px}
-.tools{list-style:none;margin:18px 0 0;padding:0}
-.tools a{display:block;padding:12px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
-.tools b{display:block;font:400 17px/1.3 'Space Grotesk',system-ui,sans-serif;color:var(--soft)}
-.tools a:hover b{color:var(--hot)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
-.two p{font-size:15px}
-.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px}
-.row img{border-radius:4px}
-.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-.head a{padding:10px 0;color:var(--soft)}
-footer{margin-top:80px;border-top:1px solid var(--line);padding:32px 0 44px;font-size:14px}
-@media(max-width:760px){.hero,.big,.two{grid-template-columns:minmax(0,1fr)}.hero{padding-top:40px}.big>a img{height:auto}.row{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding-top:56px}.b{padding:20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.home{height:100vh;height:100svh;min-height:580px;display:flex;flex-direction:column;overflow:hidden}
+.pic{position:relative;flex:1 1 220px;min-height:0;overflow:hidden;background:var(--grey)}
+.pic>div{position:absolute;inset:0;z-index:0;background:var(--hot)}
+.pic>div>div{position:absolute;inset:0;background:var(--grey)}
+.pic>.was{z-index:1}.pic>[data-on]{z-index:2}
+.pic img{height:100%;object-fit:cover}.pic .cut{object-fit:contain;padding:26px 24px 20px}
+.ls{flex:none;padding:6px 20px max(14px,env(safe-area-inset-bottom))}
+.ls section+section{border-top:1.5px solid var(--ink)}
+.ls h2{line-height:1}
+.ls button{display:flex;align-items:center;width:100%;min-height:58px;margin:0;padding:0;border:0;background:none;color:#7d786f;font:inherit;font-size:34px;letter-spacing:inherit;text-align:left;cursor:pointer}
+.ls [data-on] button,.ls button:hover{color:var(--ink)}
+.op{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:16px}
+.op p{text-wrap:balance;line-height:1.4}
+.js .ls section:not([data-on]) .op{display:none}
+@media(prefers-reduced-motion:no-preference){.pic.go1>[data-on]{animation:up .45s cubic-bezier(.2,.7,.1,1)}.pic.go1>[data-on]>div{animation:up .5s .08s cubic-bezier(.2,.7,.1,1) backwards}}
+@keyframes up{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@media(max-width:340px){.ls button{font-size:29px}}
+@media(min-width:800px){.home{display:grid;grid-template:auto 1fr/minmax(400px,40%) minmax(0,1fr)}.pic{grid-column:2;grid-row:1/3}.ls{align-self:end;padding:0 40px 36px}.ls button{font-size:clamp(38px,3.9vw,60px);min-height:84px}.op{padding-bottom:24px;font-size:19px}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header><div class="w">
-  <a class="brand" href="/">Adam Croft</a>
-  <nav><a href="#projects">Projects</a><a href="/photos.html">Photos</a><a href="#contact">Contact</a></nav>
-</div></header>
-
-<main class="w">
-<div class="hero">
-  <div><h1>Project Logbook</h1><p>Building cool stuff with the boys</p></div>
-  <ul class="log">
-    <li><a href="/photogrammetry_preview/"><time datetime="2026-12-31">31 Dec 2026</time><span>Made a map from 77 drone photos</span></a></li>
-    <li><a href="/themis/cad/"><time datetime="2026-12-28">28 Dec 2026</time><span>Themis 35 drone CAD, revision 5</span></a></li>
-    <li><a href="/themis/RL_eval/"><time datetime="2026-11-01">1 Nov 2026</time><span>First learned policy to beat the classical swarm controller</span></a></li>
-    <li><a href="/terrahawk_crash/"><time datetime="2026-09-27">27 Sep 2026</time><span>TerraHawk v1 crash: what broke and why</span></a></li>
-  </ul>
+<div class="home">
+<header class="top"><h1>Adam Croft</h1><nav><a href="/photos.html">Photos</a><a href="https://github.com/adamcroft330">GitHub</a></nav></header>
+<div class="pic">
+  <div data-on><div><img src="/images/home/themis-cut.webp" width="1000" height="899" fetchpriority="high" alt="3D model of the Themis drone, with orange ducts and a white canopy" class="cut"></div></div>
+  <div><div><img src="/images/home/evtol-wide.webp" width="1890" height="1080" alt="View from the aircraft’s tail as it banks over green fields"></div></div>
+  <div><div><img src="/images/home/map-wide.webp" width="1700" height="1000" alt="Finished map of a meadow with paths and a car park"></div></div>
+  <div><div><img src="/images/home/arm.webp" width="1300" height="1733" alt="Black robotic arm standing on a desk with its gripper open, and its 3D model on the screen behind" style="object-position:50% 22%"></div></div>
 </div>
-
-<section id="projects">
-  <h2>Drone swarm racing</h2>
-  <div class="card big">
-    <a href="/themis/" aria-label="Themis"><img src="images/home/themis.webp" width="1150" height="900" alt="3D model of the Themis 35 racing drone, with orange ducts and a white canopy"></a>
-    <div class="b">
-      <h3><a href="/themis/">Themis</a></h3>
-      <p>Four drones racing as a team, developed in simulation for a custom Raspberry Pi 5 and PX4 quad.</p>
-      <ul class="tools">
-        <li><a href="/swarm/"><b>Racing sim</b>The full control pipeline, with live controls</a></li>
-        <li><a href="/themis/cad/"><b>Drone CAD</b>3D model, parts list and build order</a></li>
-        <li><a href="/themis/track/"><b>Track model</b>Generates competition courses in 3D</a></li>
-        <li><a href="/themis/RL_eval/"><b>RL eval</b>Watch the trained swarm fly a course</a></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>More projects</h2>
-  <div class="two">
-    <a class="card" href="/evtol.html"><img src="images/home/evtol.webp" width="960" height="540" alt="View from the aircraft's tail as it banks over green fields"><div class="b"><h3>Fixed-wing EVTOL</h3><p>Takes off and lands like a drone, cruises like a plane.</p></div></a>
-    <a class="card" href="/photogrammetry_preview/"><img src="images/home/mapping.webp" width="960" height="540" alt="Aerial map showing a car park, a building, paths and a pond"><div class="b"><h3>Photogrammetry</h3><p>From overlapping drone photos to a finished map, step by step.</p></div></a>
-  </div>
-  <div class="two">
-    <a class="card b" href="/terrahawk_crash/"><h3>TerraHawk v1 crash report</h3><p>A lift-motor mount broke in the hover during tuning. The log shows what happened, second by second.</p></a>
-    <a class="card b" href="/robotic-arm.html"><h3>Robotic arm</h3><p>A custom 6-axis arm that learns manipulation tasks by trial and error.</p></a>
-  </div>
-</section>
-
-<section>
-  <div class="head"><h2>Photos</h2><a href="/photos.html">See all</a></div>
-  <a class="row" href="/photos.html" aria-label="See all photos">
-    <img src="images/home/p1.webp" width="520" height="400" loading="lazy" alt="On the phone beside the river at Settle hydro">
-    <img src="images/home/p2.webp" width="520" height="400" loading="lazy" alt="Standing in the forebay at Nethermills during turbine commissioning">
-    <img src="images/home/p3.webp" width="520" height="400" loading="lazy" alt="Lunchtime at the weir">
-    <img src="images/home/p4.webp" width="520" height="400" loading="lazy" alt="Flying the plane">
-  </a>
-</section>
-
-<section id="contact">
-  <h2>Get in touch</h2>
-  <p>Interested in collaborating or learning more about my work? Find me on <a href="https://github.com/adamcroft330" style="color:var(--soft);text-decoration:underline">GitHub</a>.</p>
-</section>
+<main class="ls">
+  <section data-id="themis" data-on>
+    <h2><button type="button" aria-expanded="true">Themis</button></h2>
+    <div class="op"><p>Four small drones racing as a team.</p><a class="go" href="/themis/" aria-label="Open Themis">Open</a></div>
+  </section>
+  <section data-id="evtol">
+    <h2><button type="button" aria-expanded="false">Fixed-wing EVTOL</button></h2>
+    <div class="op"><p>Takes off like a drone, cruises like a plane.</p><a class="go" href="/evtol.html" aria-label="Open Fixed-wing EVTOL">Open</a></div>
+  </section>
+  <section data-id="photogrammetry">
+    <h2><button type="button" aria-expanded="false">Photogrammetry</button></h2>
+    <div class="op"><p>77 drone photos in, one measured map out.</p><a class="go" href="/photogrammetry_preview/" aria-label="Open Photogrammetry">Open</a></div>
+  </section>
+  <section data-id="robotic-arm">
+    <h2><button type="button" aria-expanded="false">Robotic arm</button></h2>
+    <div class="op"><p>A desktop arm with a gripper, built from scratch.</p><a class="go" href="/robotic-arm.html" aria-label="Open Robotic arm">Open</a></div>
+  </section>
 </main>
-
-<footer><div class="w">© 2026 Adam Croft</div></footer>
+</div>
+<script>
+{
+  const rows=[...document.querySelectorAll('.ls section')],pic=document.querySelector('.pic'),shots=[...pic.children];
+  let sel=0;
+  const pick=(i,first)=>{
+    if(i===sel)return;
+    if(!first)pic.classList.add('go1');
+    shots.forEach((s,k)=>{s.classList.toggle('was',k===sel);s.toggleAttribute('data-on',k===i)});
+    rows.forEach((r,k)=>{r.toggleAttribute('data-on',k===i);r.querySelector('button').setAttribute('aria-expanded',k===i)});
+    sel=i;
+    if(!first)history.replaceState(null,'','#'+rows[i].dataset.id);
+  };
+  rows.forEach((r,i)=>{
+    // First tap shows a project, a second tap opens it. A mouse shows it on hover.
+    r.querySelector('button').onclick=()=>i===sel?location.assign(r.querySelector('a').href):pick(i);
+    r.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pick(i)});
+  });
+  pick(Math.max(0,rows.findIndex(r=>'#'+r.dataset.id===location.hash)),true);
+}
+</script>
 </body>
 </html>

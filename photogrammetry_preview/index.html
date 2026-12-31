@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,94 +12,84 @@
 <meta property="og:url" content="https://adamcroft.me/photogrammetry_preview/">
 <meta property="og:image" content="https://adamcroft.me/photogrammetry_preview/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link href="/site.css" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--line:#1f2937;--soft:rgba(255,255,255,.92);--text:#b6bcc6}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#111;color:var(--text);font:300 16px/1.65 'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.01em}
+:root{--line:#d8d4cc;--soft:var(--ink)}
 img{display:block;max-width:100%;height:auto}
-a{color:var(--soft)}
-h1,h2,.brand{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:300;color:var(--soft);letter-spacing:-.025em;margin:0}
-h1{font-size:clamp(34px,6vw,54px);line-height:1.08}
-h2{font-size:clamp(26px,3.6vw,34px);line-height:1.15}
+h1{font-size:clamp(40px,7.5vw,80px);line-height:1}
+h2{font-size:clamp(28px,4vw,42px)}
 p{margin:14px 0 0;max-width:62ch}
-.w{max-width:1024px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid var(--line)}
-header .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;padding-top:12px;padding-bottom:12px}
-header a{text-decoration:none;display:inline-block;padding:8px 0}
-.brand{font-size:24px}
+.w{max-width:1100px;margin:0 auto;padding:0 clamp(20px,3vw,40px)}
 nav{display:flex;gap:22px}
-nav a{color:#d1d5db}
-header a:hover{color:#fff}
-.hero{padding-top:56px}
+.hero{padding-top:clamp(24px,5vw,56px)}
 .hero img{margin-top:28px;width:100%}
-.note{border:1px solid var(--line);background:#0a0a0a;border-radius:8px;padding:14px 18px;max-width:none}
+.note{background:var(--grey);padding:14px 18px;max-width:none}
 section{padding-top:80px}
-.step{display:block;font-size:15px;margin-bottom:8px}
+.step{display:block;font-size:17px;letter-spacing:0;font-weight:400;margin-bottom:8px}
 .photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:28px}
-.photos img{border-radius:4px;width:100%}
-.panel{margin:28px 0 0;background:#0a0a0a;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.photos img{width:100%}
+.panel{margin:28px 0 0;background:var(--grey);overflow:hidden}
 .panel img{width:100%}
-figcaption{padding:14px 18px;font-size:14px;border-top:1px solid var(--line)}
+figcaption{padding:14px 18px;font-size:16px;color:var(--ink)}
 .cmp{position:relative;aspect-ratio:1400/1172;--x:50%;touch-action:pan-y}
 .cmp img{position:absolute;inset:0;width:100%;height:100%}
 .cmp .top{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .cmp .under{clip-path:inset(0 0 0 var(--x))}
-.cmp i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.cmp i{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--ink);pointer-events:none}
 .cmp i::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23111' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 15l-7 7 7 7M27 15l7 7-7 7'/%3E%3C/svg%3E")}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.cmp input:focus-visible~i{outline:3px solid #7dd3fc;outline-offset:3px}
+.cmp input:focus-visible~i{outline:3px solid var(--hot);outline-offset:3px}
 .key{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
-dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:28px 0 0;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-dl div{background:#0a0a0a;padding:20px 18px;display:flex;flex-direction:column-reverse;justify-content:flex-end}
-dd{margin:0;font:300 clamp(26px,3.6vw,36px)/1.15 'Space Grotesk',system-ui,sans-serif;color:var(--soft);letter-spacing:-.03em}
-dt{font-size:14px;line-height:1.45;margin-top:6px}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:24px 0 0}
+dl div{border-top:1.5px solid var(--ink);padding:14px 0 0;display:flex;flex-direction:column-reverse;justify-content:flex-end}
+dd{margin:0;font-weight:500;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.045em}
+dt{font-size:16px;line-height:1.45;margin-top:6px}
 ul{margin:18px 0 0;padding-left:20px;max-width:66ch}
 li{margin-top:10px}
-footer{margin-top:88px;border-top:1px solid var(--line);padding:32px 0 44px;font-size:14px}
-@media(max-width:640px){.photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}dl{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding-top:60px}.hero{padding-top:36px}nav{gap:18px;font-size:15px}}
-.jump{flex-wrap:wrap;gap:4px 22px;margin-top:18px}.jump a{padding:9px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#4b5563}
+footer{margin-top:64px;padding:0 0 44px;font-size:16px;color:var(--mid)}
+@media(max-width:640px){.photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}dl{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding-top:60px}.hero{padding-top:24px}}
+.jump{flex-wrap:wrap;gap:4px 22px;margin-top:18px}.jump a{padding:9px 0;text-decoration:underline;text-underline-offset:4px}
 section{scroll-margin-top:0}
-.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid var(--line)}
-button{font:300 15px/1 'JetBrains Mono',ui-monospace,monospace;color:#d1d5db;background:#161a20;border:1px solid #374151;border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
-button:hover{border-color:#9ca3af;color:#fff}button[aria-pressed=true]{background:#ff9d3c;border-color:#ff9d3c;color:#111;font-weight:400}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+button{font:500 16px/1 'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:22px;min-height:44px;min-width:44px;padding:0 16px;cursor:pointer}
+button:hover{background:var(--ink);color:#fff}button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--ink)}
 .sp{flex:1}
 #m{display:block;width:100%;aspect-ratio:37635/31495;cursor:crosshair;user-select:none;-webkit-user-select:none}
-.out{border-top:1px solid var(--line);padding:16px 18px}
-.out strong{display:block;font:300 clamp(28px,4.4vw,40px)/1.15 'Space Grotesk',system-ui,sans-serif;color:var(--soft);letter-spacing:-.03em}
-.out span{display:block;font-size:14px;margin-top:4px}
-#prof{display:block;width:100%;height:170px;margin-top:14px}
-#prof text{fill:#b6bcc6;font:300 13px 'JetBrains Mono',monospace}
-.uses{margin:24px 0 0;border-top:1px solid var(--line)}
-.uses div{display:grid;grid-template-columns:11em minmax(0,1fr) minmax(0,1fr);gap:6px 28px;padding:18px 0;border-bottom:1px solid var(--line)}
-.uses h3,.brief h3{font:400 19px/1.3 'Space Grotesk',system-ui,sans-serif;color:var(--soft);margin:0;letter-spacing:-.02em}
-.uses p{margin:0;font-size:15px}.uses p+p{color:var(--soft)}
-.brief{background:#0a0a0a;border:1px solid var(--line);border-radius:8px;padding:24px;margin-top:24px}
-.brief>p{font-size:15px}
+.out{padding:16px 18px}
+.out strong{display:block;font-weight:500;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.045em}
+.out span{display:block;font-size:16px;margin-top:4px}
+#prof[hidden]{display:none}
+#prof{width:100%;height:170px;margin-top:14px}
+#prof text{fill:#55514a;font:400 14px 'Hanken Grotesk',system-ui,sans-serif}
+.uses{margin:24px 0 0;border-top:1.5px solid var(--ink)}
+.uses div{display:grid;grid-template-columns:11em minmax(0,1fr) minmax(0,1fr);gap:6px 28px;padding:18px 0;border-bottom:1.5px solid var(--ink)}
+.uses h3,.brief h3{font-size:24px;line-height:1.15}
+.uses p{margin:0;font-size:16px}.uses p:not(p+p){color:var(--mid)}
+.brief{background:var(--grey);padding:28px;margin-top:20px}
+.brief>p{font-size:16px}
 .brief ul{list-style:none;padding:0;margin:14px 0 0;max-width:none}
 .brief li{margin:0;border-top:1px solid var(--line)}
-.brief label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;padding:13px 0;cursor:pointer;font-size:15px;line-height:1.5}
-.brief input{width:22px;height:22px;margin:0;accent-color:#ff9d3c}
-.brief b{font-weight:400;color:var(--soft)}
-.brief .plain li{padding:12px 0;font-size:15px;line-height:1.5}
-.stop{border-color:#b45309}
-pre{overflow-x:auto;background:#111;border:1px solid var(--line);border-radius:6px;padding:14px 16px;font:300 14px/1.6 'JetBrains Mono',ui-monospace,monospace;color:#d1d5db;margin:14px 0 0}
-@media(max-width:640px){.uses div{grid-template-columns:minmax(0,1fr)}.brief{padding:20px 16px}.bar{padding:10px}button{padding:0 11px;font-size:14px}.sp{flex-basis:100%;height:0}}
+.brief label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;padding:13px 0;cursor:pointer;font-size:16px;line-height:1.5}
+.brief input{width:22px;height:22px;margin:0;accent-color:#ff5a1f}
+.brief b{font-weight:500;color:var(--soft)}
+.brief .plain li{padding:12px 0;font-size:16px;line-height:1.5}
+.stop{background:var(--hot)}.stop li{border-color:rgba(20,18,15,.35)!important}
+pre{overflow-x:auto;background:#fff;padding:14px 16px;font:400 14px/1.6 ui-monospace,Menlo,monospace;margin:14px 0 0}
+@media(max-width:640px){.uses div{grid-template-columns:minmax(0,1fr)}.brief{padding:20px 16px}.bar{padding:10px}button{padding:0 13px;font-size:15px}.sp{flex-basis:100%;height:0}}
 </style>
 </head>
 <body>
-<header><div class="w">
-  <a class="brand" href="/">Adam Croft</a>
-  <nav><a href="/#projects">Projects</a><a href="/photos.html">Photos</a><a href="/#contact">Contact</a></nav>
-</div></header>
+<header class="top"><a href="/">Adam Croft</a><nav><a href="/photos.html">Photos</a><a href="https://github.com/adamcroft330">GitHub</a></nav></header>
 
 <main class="w">
 <div class="hero">
   <h1>From drone photos to a finished map</h1>
   <p>A drone takes dozens of overlapping photos. Software works out where each one was taken, rebuilds the ground in 3D, then flattens it into one map you can measure from. This is a full run, start to finish.</p>
   <nav class="jump" aria-label="On this page"><a href="#process">How it’s made</a><a href="#measure">Measure it</a><a href="#uses">What it’s for</a><a href="#groundwork">Groundwork</a></nav>
-  <img src="img/map-2400.webp" srcset="img/map-1200.webp 1200w, img/map-2400.webp 2400w" sizes="(max-width:1024px) 100vw, 984px" width="2400" height="2008" alt="Finished aerial map of a park with a car park, a building, paths, meadow, a pond and woodland">
+  <img src="img/map-cut.webp" width="1800" height="1506" alt="Finished aerial map of a park with a car park, a building, paths, meadow, a pond and woodland">
   <p class="note">This preview uses public sample photos, not my own flight. The processing was run on my own Mac on 31 December 2026.</p>
 </div>
 
@@ -122,7 +112,7 @@ pre{overflow-x:auto;background:#111;border:1px solid var(--line);border-radius:6
   <h2><span class="step">Step 3</span>Rebuild the ground in 3D</h2>
   <p>With the camera positions known, it measures the shape of everything in view. That gave 14.9 million 3D points, which become a height map.</p>
   <figure class="panel">
-    <img src="img/heights.webp" width="1400" height="1172" loading="lazy" alt="Height map of the same park. Trees stand out in green and yellow against the low purple ground">
+    <img src="img/heights-cut.webp" width="1400" height="1172" loading="lazy" alt="Height map of the same park. Trees stand out in green and yellow against the low purple ground">
     <figcaption>Purple is low and yellow is high. The colours span 33 metres of height. You can pick out the building, the parked cars and even the mown paths.</figcaption>
   </figure>
 </section>
@@ -132,8 +122,8 @@ pre{overflow-x:auto;background:#111;border:1px solid var(--line);border-radius:6
   <p>The photos are laid over the 3D shape and corrected, so the whole site is seen from straight above at one scale. Drag the slider to compare the map with the heights underneath.</p>
   <figure class="panel">
     <div class="cmp" id="cmp">
-      <img class="under" src="img/heights.webp" width="1400" height="1172" loading="lazy" alt="">
-      <img class="top" src="img/map-1200.webp" srcset="img/map-1200.webp 1200w, img/map-2400.webp 2400w" sizes="(max-width:1024px) 100vw, 984px" width="1200" height="1005" loading="lazy" alt="">
+      <img class="under" src="img/heights-cut.webp" width="1400" height="1172" loading="lazy" alt="">
+      <img class="top" src="img/map-cut.webp" width="1800" height="1506" loading="lazy" alt="">
       <input id="split" type="range" min="0" max="100" value="50" step="0.5" aria-label="Compare the finished map with the height map">
       <i></i>
     </div>
@@ -195,7 +185,7 @@ pre{overflow-x:auto;background:#111;border:1px solid var(--line);border-radius:6
   <div class="brief"><h3>4. Once there’s a draft map</h3>
     <p>I’ll send you a draft with patches marked on it. Walk to a sample of them and tell me what’s really growing there, with a phone photo of each. The map shows where things are, but only someone on the ground can confirm what they are.</p></div>
 
-  <p><b style="font-weight:400;color:var(--soft)">First job:</b> one practice block of about 20 hectares over damp grass, so we can test the whole process before a real site.</p>
+  <p><b style="font-weight:500">First job:</b> one practice block of about 20 hectares over damp grass, so we can test the whole process before a real site.</p>
   <p><button id="reset">Clear all ticks</button></p>
 </section>
 
@@ -218,6 +208,7 @@ pre{overflow-x:auto;background:#111;border:1px solid var(--line);border-radius:6
   </ul>
 </section>
 </main>
+<div class="w"><a class="next" href="/robotic-arm.html">Next<b>Robotic arm</b></a></div>
 
 <footer><div class="w">
   Photos: <a href="https://github.com/OpenDroneMap/odm_data_aukerman">OpenDroneMap Aukerman sample set</a>, public domain (CC0), taken 29 June 2016. Processed with <a href="https://github.com/WebODM/ODX">ODX</a> 3.8.9.
@@ -253,13 +244,13 @@ pre{overflow-x:auto;background:#111;border:1px solid var(--line);border-radius:6
     let lo=Infinity,hi=-Infinity;for(const p of g){lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1])}
     say(f(hi-lo,1)+' m',(own?'':'Example: '+NAME.height+'. ')+'From the lowest to the highest point along a '+f(L,0)+' m line.');
     prof.removeAttribute('hidden');prof.replaceChildren();const w=prof.clientWidth,h=170,l=46,b=24,t=12,top=Math.max(hi-lo,1),X=m=>l+(w-l-8)*m/L,Y=q=>h-b-(h-b-t)*(q-lo)/top;
-    for(const q of [0,top/2,top]){el(prof,'line',{x1:l,x2:w-8,y1:Y(lo+q),y2:Y(lo+q),stroke:'#1f2937'});el(prof,'text',{x:l-6,y:Y(lo+q)+4,'text-anchor':'end'}).textContent=f(q,0)+' m'}
+    for(const q of [0,top/2,top]){el(prof,'line',{x1:l,x2:w-8,y1:Y(lo+q),y2:Y(lo+q),stroke:'#cfcac1'});el(prof,'text',{x:l-6,y:Y(lo+q)+4,'text-anchor':'end'}).textContent=f(q,0)+' m'}
     const line=g.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L');
-    el(prof,'path',{d:'M'+X(g[0][0])+' '+Y(lo)+'L'+line+'L'+X(g[g.length-1][0])+' '+Y(lo)+'Z',fill:'#ff9d3c','fill-opacity':.22});el(prof,'path',{d:'M'+line,fill:'none',stroke:'#ff9d3c','stroke-width':2,'stroke-linejoin':'round'});
+    el(prof,'path',{d:'M'+X(g[0][0])+' '+Y(lo)+'L'+line+'L'+X(g[g.length-1][0])+' '+Y(lo)+'Z',fill:'#ff5a1f','fill-opacity':.22});el(prof,'path',{d:'M'+line,fill:'none',stroke:'#ff5a1f','stroke-width':2,'stroke-linejoin':'round'});
     el(prof,'text',{x:l,y:h-4}).textContent='0 m';el(prof,'text',{x:w-8,y:h-4,'text-anchor':'end'}).textContent=f(L,0)+' m along the line'}
   function paint(){clamp();const h=v.w*H/W,u=v.w/(svg.clientWidth||900);svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${h}`);svg.style.touchAction=active&&v.w<W?'none':'pan-y';
     if(u/(window.devicePixelRatio||1)<.14)for(const t of TILES){if(seen[t])continue;const [r,c]=t.split('-').map(Number),x=c*64,y=r*64;if(x<v.x+v.w&&x+64>v.x&&y<v.y+h&&y+64>v.y){seen[t]=1;el(tiles,'image',{href:'img/t/'+t+'.webp',x,y,width:Math.min(64,W-x),height:Math.min(64,H-y),preserveAspectRatio:'none'})}}
-    draw.replaceChildren();if(pts.length>1){const a={points:pts.map(p=>p.join(',')).join(' '),'stroke-linejoin':'round','stroke-linecap':'round',fill:mode==='area'?'#ff9d3c':'none','fill-opacity':.28},n=mode==='area'&&pts.length>2?'polygon':'polyline';el(draw,n,{...a,stroke:'#111','stroke-width':6*u,'stroke-opacity':.55});el(draw,n,{...a,'fill-opacity':0,stroke:'#ff9d3c','stroke-width':3*u})}
+    draw.replaceChildren();if(pts.length>1){const a={points:pts.map(p=>p.join(',')).join(' '),'stroke-linejoin':'round','stroke-linecap':'round',fill:mode==='area'?'#ff5a1f':'none','fill-opacity':.28},n=mode==='area'&&pts.length>2?'polygon':'polyline';el(draw,n,{...a,stroke:'#111','stroke-width':6*u,'stroke-opacity':.55});el(draw,n,{...a,'fill-opacity':0,stroke:'#ff5a1f','stroke-width':3*u})}
     if(own||mode==='height')for(const p of pts)el(draw,'circle',{cx:p[0],cy:p[1],r:6*u,fill:'#fff',stroke:'#111','stroke-width':2*u})}
   function tell(){prof.setAttribute('hidden','');const ex=own?'':'Example: '+NAME[mode]+'. ';
     if(!pts.length)return say('Tap the map',mode==='area'?'Tap round the edge of something to get its area.':mode==='distance'?'Tap along something to get its length.':'Tap a start and an end to see the heights between them.');
