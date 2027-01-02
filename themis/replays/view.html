@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, noimageindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090c">
+<title>Themis replay</title>
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<canvas id="view" aria-label="3-D replay of the flight. Drag to orbit, pinch to zoom, two fingers to pan."></canvas>
+
+<header id="top">
+  <a id="home" class="pill" href="./" aria-label="Back to the list of replays">‹ All replays</a>
+  <button id="outcome" class="pill" type="button" aria-label="Test result: show the checks">RUN</button>
+  <div class="titles">
+    <div id="title"></div>
+    <div id="subtitle"></div>
+  </div>
+</header>
+
+<div id="hud" aria-live="off">
+  <div id="r-time"></div>
+  <div id="r-state"></div>
+  <div id="r-height"></div>
+  <div id="r-speed"></div>
+  <div id="r-est"></div>
+  <div id="r-sensor"></div>
+</div>
+
+<footer id="bar">
+  <div id="cam-box" hidden>
+    <figure id="cam">
+      <img id="cam-img" alt="">
+      <canvas id="cam-outline" aria-hidden="true"></canvas>
+      <figcaption id="cam-time"></figcaption>
+    </figure>
+    <button id="cam-pick" class="chip" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="cam-menu">Camera ▾</button>
+  </div>
+  <div class="chart-wrap">
+    <canvas id="chart" aria-label="Timeline: drag along it to move through the run"></canvas>
+    <button id="b-plots" class="chip" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="plots-menu">Flight ▾</button>
+  </div>
+  <div class="buttons">
+    <button id="b-play" type="button" aria-label="Play"></button>
+    <button id="b-speed" type="button" aria-label="Playback speed" aria-haspopup="menu" aria-expanded="false" aria-controls="speed-menu">1×</button>
+    <button id="b-follow" type="button" class="on" aria-pressed="true">Follow</button>
+    <button id="b-wide" type="button">Wide</button>
+    <button id="b-top" type="button">Top</button>
+    <button id="b-info" type="button">Info</button>
+  </div>
+</footer>
+
+<div id="speed-menu" class="menu" role="menu" aria-label="Playback speed" hidden></div>
+<div id="plots-menu" class="menu" role="menu" aria-label="What the timeline plots" hidden></div>
+<div id="cam-menu" class="menu" role="menu" aria-label="Camera" hidden></div>
+
+<section id="sheet" hidden aria-label="Details">
+  <div class="sheet-head">
+    <nav class="tabs" role="tablist"></nav>
+    <button id="sheet-close" type="button" aria-label="Close">✕</button>
+  </div>
+  <div id="sheet-body"></div>
+</section>
+
+<div id="error" hidden></div>
+
+<script type="application/json" id="replay-data"></script>
+
+<script>
+// Load the flight that the address names (?run=...), then the viewer, which finds it in #replay-data
+(async () => {
+  const say = document.getElementById("title"), error = document.getElementById("error");
+  try {
+    const run = new URLSearchParams(location.search).get("run") || "";
+    if (!/^[a-z0-9-]+$/.test(run)) return location.replace("./");
+    say.textContent = "Loading the flight";
+    const r = await fetch("runs/" + run + ".json.gz");
+    if (!r.ok) throw new Error("There is no such flight.");
+    const all = +r.headers.get("Content-Length"), parts = [], reader = r.body.getReader();
+    for (let got = 0, x; !(x = await reader.read()).done;) {
+      parts.push(x.value); got += x.value.length;
+      say.textContent = `Loading the flight: ${(got / 1e6).toFixed(1)}${all >= got ? " of " + (all / 1e6).toFixed(1) : ""} MB`;
+    }
+    let blob = new Blob(parts);
+    const two = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+    if (two[0] === 31 && two[1] === 139) blob = await new Response(blob.stream().pipeThrough(new DecompressionStream("gzip"))).blob();  // unless the browser has unpacked it
+    const text = await blob.text();
+    document.title = JSON.parse(text).title + " · Themis replay";
+    document.getElementById("replay-data").textContent = text;
+    for (const src of ["three.bundle.js", "viewer.js"]) await new Promise((ok, no) => {
+      const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src + " did not load.")); document.body.append(s);
+    });
+  } catch (e) { say.textContent = ""; error.hidden = false; error.textContent = "This flight could not be loaded. " + e.message; }
+})();
+</script>
+</body>
+</html>
